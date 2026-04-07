@@ -1,0 +1,218 @@
+/* Meow-Chrome Pet v2 */
+#meow-root {
+  position: fixed;
+  bottom: 0;
+  right: 20px;
+  z-index: 2147483647;
+  user-select: none;
+  pointer-events: none;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+/* Container — draggable area */
+#meow-container {
+  position: relative;
+  width: 130px;
+  height: 140px;
+  cursor: grab;
+  pointer-events: all;
+  filter: drop-shadow(0 6px 14px rgba(0,0,0,0.22));
+}
+#meow-container:active { cursor: grabbing; }
+
+/* Cat sprite image */
+#meow-sprite {
+  width: 130px;
+  height: 130px;
+  object-fit: contain;
+  display: block;
+  image-rendering: auto;
+}
+
+/* Costume overlay */
+#meow-costume {
+  position: absolute;
+  top: 0; left: 0;
+  width: 130px;
+  height: 130px;
+  pointer-events: none;
+}
+#meow-costume img, #meow-costume svg {
+  width: 130px;
+  height: 130px;
+  object-fit: contain;
+}
+
+/* Speech bubble */
+#meow-bubble {
+  position: absolute;
+  bottom: 138px;
+  right: 0;
+  background: #fff;
+  border: 2.5px solid #ffb3c6;
+  border-radius: 16px;
+  padding: 8px 12px;
+  font-size: 12px;
+  color: #555;
+  max-width: 210px;
+  white-space: normal;
+  line-height: 1.45;
+  box-shadow: 0 4px 16px rgba(255,150,200,0.35);
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(8px) scale(0.9);
+  transition: opacity 0.28s ease, transform 0.28s ease;
+  z-index: 2147483647;
+}
+#meow-bubble.show { opacity: 1; transform: translateY(0) scale(1); }
+#meow-bubble::after {
+  content: '';
+  position: absolute;
+  bottom: -10px; right: 18px;
+  border: 5px solid transparent;
+  border-top-color: #ffb3c6;
+}
+#meow-bubble::before {
+  content: '';
+  position: absolute;
+  bottom: -7px; right: 19px;
+  border: 4px solid transparent;
+  border-top-color: #fff;
+  z-index: 1;
+}
+
+/* Level up banner */
+#meow-levelup {
+  position: fixed !important;
+  top: -70px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(135deg, #ff9de2, #ffb347);
+  color: #fff;
+  padding: 11px 26px;
+  border-radius: 50px;
+  font-size: 15px;
+  font-weight: 700;
+  box-shadow: 0 8px 24px rgba(255,100,150,0.45);
+  z-index: 2147483647;
+  transition: top 0.5s cubic-bezier(0.34,1.56,0.64,1);
+  pointer-events: none;
+  white-space: nowrap;
+}
+#meow-levelup.show { top: 14px; }
+
+/* Context menu */
+#meow-menu {
+  position: absolute;
+  bottom: 138px;
+  right: 0;
+  background: #fff;
+  border: 2px solid #ffb3c6;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 8px 28px rgba(0,0,0,0.16);
+  display: none;
+  z-index: 2147483647;
+  min-width: 148px;
+  pointer-events: all;
+}
+#meow-menu.show { display: block; animation: meow-pop 0.18s ease; }
+@keyframes meow-pop {
+  from { opacity:0; transform: scale(0.88) translateY(8px); }
+  to   { opacity:1; transform: scale(1) translateY(0); }
+}
+.meow-mi {
+  padding: 10px 16px;
+  font-size: 13px;
+  color: #555;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: background 0.12s;
+  pointer-events: all;
+}
+.meow-mi:hover { background: #fff0f5; color: #e75480; }
+.meow-mi + .meow-mi { border-top: 1px solid #ffe4ec; }
+
+/* Particles */
+.meow-particle {
+  position: absolute;
+  pointer-events: none;
+  z-index: 2147483647;
+  animation: meow-float 1.3s ease-out forwards;
+}
+@keyframes meow-float {
+  0%   { opacity:1; transform: translateY(0) scale(1) rotate(0deg); }
+  100% { opacity:0; transform: translateY(-70px) scale(0.4) rotate(20deg); }
+}
+.meow-zzz {
+  position: absolute;
+  color: #90c4ff;
+  font-weight: 700;
+  pointer-events: none;
+  z-index: 2147483647;
+  animation: meow-zzz-float 2s ease-out infinite;
+}
+@keyframes meow-zzz-float {
+  0%   { opacity:0; transform: translateY(0) scale(0.7); }
+  25%  { opacity:1; }
+  100% { opacity:0; transform: translateY(-55px) scale(1.3); }
+}
+
+/* State animations on sprite */
+.meow-idle   #meow-sprite { animation: meow-breathe 3.5s ease-in-out infinite; }
+.meow-walk   #meow-sprite { animation: meow-bounce 0.4s ease-in-out infinite; }
+.meow-purr   #meow-sprite { animation: meow-shake 0.28s ease-in-out infinite; }
+.meow-happy  #meow-sprite { animation: meow-jump 0.65s cubic-bezier(0.36,0.07,0.19,0.97) 3; }
+.meow-neglected #meow-sprite { animation: meow-sway 1.8s ease-in-out infinite; }
+.meow-sleep  #meow-sprite { animation: meow-bob 2.5s ease-in-out infinite; }
+.meow-eat    #meow-sprite { animation: meow-dip 0.5s ease-in-out 4; }
+
+/* Walk patrol */
+.meow-walk #meow-container {
+  animation: meow-patrol 12s linear infinite;
+}
+@keyframes meow-patrol {
+  0%   { right: 0;    transform: scaleX(1); }
+  46%  { right: 160px; transform: scaleX(1); }
+  50%  { right: 160px; transform: scaleX(-1); }
+  96%  { right: 0;    transform: scaleX(-1); }
+  100% { right: 0;    transform: scaleX(1); }
+}
+
+@keyframes meow-breathe {
+  0%,100% { transform: translateY(0); }
+  50%      { transform: translateY(-4px); }
+}
+@keyframes meow-bounce {
+  0%,100% { transform: translateY(0); }
+  50%      { transform: translateY(-6px); }
+}
+@keyframes meow-shake {
+  0%,100% { transform: rotate(0deg); }
+  25%      { transform: rotate(-1.5deg) translateX(-1px); }
+  75%      { transform: rotate(1.5deg) translateX(1px); }
+}
+@keyframes meow-jump {
+  0%   { transform: translateY(0) scaleY(1); }
+  30%  { transform: translateY(-22px) scaleY(1.08); }
+  55%  { transform: translateY(-26px) scaleY(1.1); }
+  80%  { transform: translateY(-8px) scaleY(1.02); }
+  95%  { transform: translateY(0) scaleY(0.96); }
+  100% { transform: translateY(0) scaleY(1); }
+}
+@keyframes meow-sway {
+  0%,100% { transform: rotate(0deg); }
+  30%      { transform: rotate(-3deg) translateX(-2px); }
+  70%      { transform: rotate(3deg) translateX(2px); }
+}
+@keyframes meow-bob {
+  0%,100% { transform: translateY(0) rotate(0deg); }
+  50%      { transform: translateY(3px) rotate(3deg); }
+}
+@keyframes meow-dip {
+  0%,100% { transform: translateY(0) rotate(0deg); }
+  35%      { transform: translateY(8px) rotate(5deg); }
+  65%      { transform: translateY(4px) rotate(2deg); }
+}

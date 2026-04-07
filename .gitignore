@@ -1,0 +1,9 @@
+node_modules/
+*.pyc
+__pycache__/
+meow-chrome/assets/sprites/frames/
+meow-chrome/assets/sprites/cells/
+meow-chrome/assets/sprites/gemini_frames/
+meow-chrome/assets/gemini_preview_boxes.png
+meow-chrome/assets/Gemini_Generated_Image.png
+meow-chrome/assets/Gemini_Generated_Image_bz9zjgbz9zjgbz9z.png

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Meow-Chrome</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div id="wrap">
+
+    <!-- Header -->
+    <div id="header">
+      <div id="cat-preview">
+        <img id="prev-sprite" src="" alt="">
+        <div id="prev-costume"></div>
+      </div>
+      <div id="header-info">
+        <div id="cat-name-row">
+          <span id="cat-name">Mochi</span>
+          <span id="level-badge">Lv.1</span>
+        </div>
+        <div id="xp-wrap"><div id="xp-bar"></div></div>
+        <div id="xp-label">0 / 100 XP</div>
+        <div id="multiplier-badge">⚡ 1x XP</div>
+      </div>
+      <div id="header-btns">
+        <button id="btn-visibility" title="Show/Hide cat">👁️</button>
+        <button id="btn-lang"  title="Language">🌐</button>
+        <button id="btn-sound" title="Sound">🔊</button>
+      </div>
+    </div>
+
+    <!-- Stats -->
+    <div id="stats">
+      <div class="stat-row">
+        <span class="s-icon">🐟</span>
+        <div class="s-bar-wrap">
+          <div class="s-bar hunger-bar" id="hunger-bar"></div>
+        </div>
+        <span class="s-val" id="hunger-val">80</span>
+        <span class="s-status" id="hunger-status"></span>
+      </div>
+      <div class="stat-row">
+        <span class="s-icon">❤️</span>
+        <div class="s-bar-wrap">
+          <div class="s-bar affection-bar" id="affection-bar"></div>
+        </div>
+        <span class="s-val" id="affection-val">70</span>
+        <span class="s-status" id="affection-status"></span>
+      </div>
+      <div class="stat-row">
+        <span class="s-icon">🔋</span>
+        <div class="s-bar-wrap">
+          <div class="s-bar energy-bar" id="energy-bar"></div>
+        </div>
+        <span class="s-val" id="energy-val">90</span>
+        <span class="s-status" id="energy-status"></span>
+      </div>
+    </div>
+
+    <!-- Actions -->
+    <div id="actions">
+      <button class="act-btn feed-btn" id="btn-feed">
+        🐟 <span data-i="feed">Makan</span>
+        <span class="btn-xp" id="feed-xp">+10 XP</span>
+      </button>
+      <button class="act-btn pet-btn" id="btn-pet">
+        💕 <span data-i="pet">Elus</span>
+        <span class="btn-xp" id="pet-xp">+5 XP</span>
+      </button>
+    </div>
+
+    <!-- Info strip -->
+    <div id="info-strip">
+      <span id="streak-badge">🔥 1 hari</span>
+      <span id="total-feeds">🐟 0x</span>
+      <span id="total-pets">💕 0x</span>
+    </div>
+
+    <!-- Costumes -->
+    <div id="costumes-wrap">
+      <div class="section-title" data-i="costumes">Kostum</div>
+      <div id="costumes-grid"></div>
+    </div>
+
+    <!-- Name + Reset -->
+    <div id="bottom-wrap">
+      <div id="name-wrap">
+        <input id="name-input" type="text" maxlength="12" placeholder="Nama kucing...">
+        <button id="btn-save" data-i="save">Simpan</button>
+      </div>
+      <button id="btn-reset" title="Reset data">🔄</button>
+    </div>
+
+  </div>
+  <script src="../scripts/lang.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

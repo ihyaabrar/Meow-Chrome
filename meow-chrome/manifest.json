@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "Meow-Chrome Pet",
+  "version": "2.0.0",
+  "description": "Virtual cat companion that lives in your browser 🐾",
+  "permissions": ["storage", "alarms", "tabs"],
+  "background": { "service_worker": "scripts/background.js" },
+  "content_scripts": [{
+    "matches": ["<all_urls>"],
+    "js": ["scripts/lang.js", "scripts/content.js"],
+    "css": ["styles/pet.css"],
+    "run_at": "document_end"
+  }],
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_icon": { "16": "icons/icon16.png", "48": "icons/icon48.png", "128": "icons/icon128.png" }
+  },
+  "icons": { "16": "icons/icon16.png", "48": "icons/icon48.png", "128": "icons/icon128.png" },
+  "web_accessible_resources": [{
+    "resources": ["assets/sprites/*", "assets/costumes/*"],
+    "matches": ["<all_urls>"]
+  }]
+}
